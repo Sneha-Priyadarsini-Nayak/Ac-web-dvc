@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <script>
+        function SaveToDb(data, success, failure) {
+            let internetSpeed = Math.floor(Math.random() * 10) + 1;
+            if (internetSpeed > 4) {
+                success();
+            }
+            else {
+                console.log("poor connection ! your data is not saved");
+                failure();
+            }
+        }
+
+        SaveToDb("Sneha Nayak",
+            () => {
+                console.log("Success: your data was saved :)");
+                SaveToDb("hello all...",
+                    () => {
+                        console.log("Success2: your data2 is saved to database. :)");
+                        SaveToDb("Have a wonderful day ahead ! :)",
+                            () => {
+                                console.log("Success3: your data is saved successfully. :)");
+                            },
+                            () => {
+                                console.log("Failure3: your data is not saved due to poor connection.");
+                            }
+                        )
+                    },
+                    () => {
+                        console.log("Failure2: your data2 is not saved to database. :(");
+                    }
+                )
+            },
+            () => {
+                console.log("Failure: Poor internet connection ! your data is not saved!  :(");
+            }
+        )
+    </script>
+</head>
+
+<body>
+    <h1>Data Saving</h1>
+</body>
+
+</html>
